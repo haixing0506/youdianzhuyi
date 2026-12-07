@@ -1,0 +1,30 @@
+<view class="fav">
+  <view class="tabs">
+    <view class="tab {{tab === 'attraction' ? 'tab-on' : ''}}" bindtap="onTabTap" data-tab="attraction">景点</view>
+    <view class="tab {{tab === 'food' ? 'tab-on' : ''}}" bindtap="onTabTap" data-tab="food">美食</view>
+  </view>
+
+  <block wx:if="{{tab === 'attraction'}}">
+    <view class="fav-card" wx:for="{{attractions}}" wx:key="_id" bindtap="onAttrTap" data-id="{{item._id}}">
+      <image class="fav-img" src="{{item.images[0]}}" mode="aspectFill" lazy-load />
+      <view class="fav-info">
+        <text class="fav-name">{{item.name}}</text>
+        <text class="fav-sub">{{item.city}} · ★ {{item.rating}}</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!attractions.length && !loading}}"><text>还没有收藏景点</text></view>
+  </block>
+
+  <block wx:else>
+    <view class="fav-card" wx:for="{{foods}}" wx:key="_id" bindtap="onFoodTap" data-id="{{item._id}}">
+      <image class="fav-img" src="{{item.images[0]}}" mode="aspectFill" lazy-load />
+      <view class="fav-info">
+        <text class="fav-name">{{item.name}}</text>
+        <text class="fav-sub">{{item.shopName}} · ★ {{item.rating}}</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!foods.length && !loading}}"><text>还没有收藏美食</text></view>
+  </block>
+
+  <view class="empty" wx:if="{{loading}}"><text>加载中...</text></view>
+</view>

@@ -1,0 +1,14 @@
+.tl { padding: 8rpx 0; }
+.tl-row { display: flex; align-items: stretch; }
+.tl-time { width: 110rpx; display: flex; flex-direction: column; align-items: flex-end; padding-right: 16rpx; padding-top: 4rpx; }
+.tl-hm { font-size: 26rpx; color: #1f2733; font-weight: 600; }
+.tl-stay { font-size: 20rpx; color: #9aa3b2; margin-top: 4rpx; }
+.tl-axis { width: 32rpx; display: flex; flex-direction: column; align-items: center; }
+.tl-dot { width: 16rpx; height: 16rpx; border-radius: 50%; background: #13b5a6; margin-top: 10rpx; }
+.tl-line { flex: 1; width: 2rpx; background: #e3e9ee; margin: 6rpx 0; }
+.tl-body { flex: 1; padding: 0 0 28rpx 16rpx; }
+.tl-name { font-size: 28rpx; color: #1f2733; font-weight: 600; display: block; }
+.tl-reason { font-size: 22rpx; color: #8a94a6; display: block; margin-top: 6rpx; }
+.tl-travel { font-size: 20rpx; color: #b3bcc9; display: block; margin-top: 6rpx; }
+.tl-lunch .tl-dot { background: #ff9f43; }
+.tl-lunch .tl-name { color: #ff9f43; }

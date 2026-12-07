@@ -1,0 +1,13 @@
+<view class="pd" wx:if="{{plan}}">
+  <map class="pd-map" latitude="{{latitude}}" longitude="{{longitude}}" markers="{{markers}}"
+       polyline="{{polyline}}" scale="12" show-location />
+  <view class="pd-head">
+    <text class="pd-title">行程详情</text>
+    <view class="badge {{plan.level === 'ai' ? 'badge-ai' : 'badge-off'}}">{{plan.levelText}}</view>
+  </view>
+  <view class="pd-sum">出发 {{plan.startTime}} · 全程约 {{plan.totalKm}}km · 预计 {{plan.endAt}} 结束</view>
+  <view class="pd-body">
+    <timeline items="{{items}}" />
+  </view>
+</view>
+<view class="empty" wx:else><text>没有行程数据，请先在「路线」页生成</text></view>

@@ -1,0 +1,87 @@
+/* app.wxss —— 全局主题与通用样式
+   设计基调：蓝绿主色（#13b5a6）+ AI 界面渐变紫青（#7b61ff → #00d4ff） */
+
+page {
+  /* 主题色变量 */
+  --color-primary: #13b5a6;
+  --color-primary-deep: #0e9488;
+  --color-ai-from: #7b61ff;
+  --color-ai-to: #00d4ff;
+  --color-text: #1f2733;
+  --color-text-2: #8a94a6;
+  --color-bg: #f6f8f9;
+  --color-card: #ffffff;
+  --color-line: #eef1f4;
+
+  --radius: 20rpx;
+  --radius-sm: 12rpx;
+  --gap: 24rpx;
+  --shadow: 0 8rpx 24rpx rgba(20, 40, 60, 0.06);
+
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 28rpx;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  box-sizing: border-box;
+}
+
+view, text, image, scroll-view, navigator {
+  box-sizing: border-box;
+}
+
+/* 通用布局 */
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-1 { flex: 1; }
+
+/* 卡片 */
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--gap);
+  margin: 16rpx 24rpx;
+}
+
+/* 标签胶囊 */
+.tag-pill {
+  display: inline-block;
+  padding: 6rpx 18rpx;
+  margin: 6rpx 8rpx 6rpx 0;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  color: var(--color-primary-deep);
+  background: rgba(19, 181, 166, 0.1);
+}
+
+/* AI 渐变（AI 助手/推荐角标/骨架高亮） */
+.ai-gradient {
+  background-image: linear-gradient(135deg, var(--color-ai-from), var(--color-ai-to));
+  color: #fff;
+}
+
+/* AI 生成角标：所有 AI 输出必须带「AI生成，仅供参考」 */
+.ai-badge {
+  display: inline-block;
+  font-size: 20rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  color: #6a4cff;
+  background: rgba(123, 97, 255, 0.12);
+}
+
+/* 安全区 */
+.safe-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 文本辅助 */
+.muted { color: var(--color-text-2); }
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

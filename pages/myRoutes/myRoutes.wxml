@@ -1,0 +1,14 @@
+<view class="mr">
+  <view class="route-card" wx:for="{{list}}" wx:key="_id">
+    <view class="rc-head">
+      <text class="rc-title">{{item.title}}</text>
+      <text class="rc-date">{{item.date || '未定日期'}}</text>
+    </view>
+    <view class="rc-items">
+      <text class="rc-item" wx:for="{{item.items}}" wx:for-item="wp" wx:key="order">{{wp.name}}</text>
+    </view>
+    <view class="rc-foot">{{item.items.length}} 个站点 · {{item.status === 'draft' ? '草稿' : item.status}}</view>
+  </view>
+  <view class="empty" wx:if="{{!list.length && !loading}}"><text>还没有路线，去「路线」页规划一个吧</text></view>
+  <view class="empty" wx:if="{{loading}}"><text>加载中...</text></view>
+</view>

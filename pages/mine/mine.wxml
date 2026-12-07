@@ -1,0 +1,26 @@
+<!-- pages/mine/mine.wxml -->
+<view class="mine">
+  <view class="header">
+    <view class="avatar" wx:if="{{userInfo.avatarUrl}}">
+      <image src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+    </view>
+    <view class="avatar default" wx:else><text>{{avatarText}}</text></view>
+    <view class="info">
+      <text class="nickname">{{userInfo.nickname || '游客'}}</text>
+      <text class="sub">{{hasProfile ? '画像已完善 · AI 更懂你' : '完善偏好，推荐更准'}}</text>
+    </view>
+  </view>
+
+  <view class="grid">
+    <view class="cell" wx:for="{{menus}}" wx:key="text"
+      bindtap="onMenuTap"
+      data-url="{{item.url}}"
+      data-feedback="{{item.feedback}}"
+      data-needprofile="{{item.needProfile}}">
+      <text class="cell-icon">{{item.icon}}</text>
+      <text class="cell-text">{{item.text}}</text>
+    </view>
+  </view>
+
+  <view class="tip" wx:if="{{!hasProfile}}">👉 花 40 秒完善旅行偏好，AI 推荐会更懂你的心情</view>
+</view>

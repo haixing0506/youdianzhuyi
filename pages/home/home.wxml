@@ -1,0 +1,66 @@
+<view class="home">
+  <view class="search-bar" bindtap="onSearchTap">
+    <view class="search-ico">🔍</view>
+    <text class="search-ph">搜索景点 / 美食</text>
+  </view>
+
+  <swiper class="banner" wx:if="{{banners.length}}" indicator-dots autoplay circular indicator-active-color="#13b5a6">
+    <swiper-item wx:for="{{banners}}" wx:key="_id" bindtap="onBannerTap" data-link="{{item.link}}">
+      <image class="banner-img" src="{{item.image}}" mode="aspectFill" lazy-load />
+    </swiper-item>
+  </swiper>
+
+  <view class="cat-grid" wx:if="{{categories.length}}">
+    <view class="cat-item" wx:for="{{categories}}" wx:key="_id" bindtap="onCatTap" data-id="{{item._id}}">
+      <view class="cat-ico">{{item.icon || '📍'}}</view>
+      <text class="cat-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="sec-head">
+    <text class="sec-title">精选目的地</text>
+    <view class="intent-btn" bindtap="onIntentTap">今天想去 ▸</view>
+  </view>
+
+  <view class="waterfall">
+    <view class="wf-col">
+      <view class="spot-card" wx:for="{{list}}" wx:key="_id" wx:if="{{index % 2 === 0}}" bindtap="onItemTap" data-id="{{item._id}}">
+        <image wx:if="{{!imgErr[item._id] && item.images && item.images[0]}}" class="spot-img" src="{{item.images[0]}}" mode="aspectFill" lazy-load binderror="onImgErr" data-id="{{item._id}}" />
+        <view wx:else class="spot-img spot-ph">{{item.name}}</view>
+        <view class="spot-info">
+          <text class="spot-name">{{item.name}}</text>
+          <text class="spot-city">{{item.city}}</text>
+          <view class="spot-foot">
+            <text class="spot-rate">★ {{item.rating}}</text>
+            <text class="spot-price">{{item.ticketPrice ? '¥'+item.ticketPrice : '免费'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="wf-col">
+      <view class="spot-card" wx:for="{{list}}" wx:key="_id" wx:if="{{index % 2 === 1}}" bindtap="onItemTap" data-id="{{item._id}}">
+        <image wx:if="{{!imgErr[item._id] && item.images && item.images[0]}}" class="spot-img" src="{{item.images[0]}}" mode="aspectFill" lazy-load binderror="onImgErr" data-id="{{item._id}}" />
+        <view wx:else class="spot-img spot-ph">{{item.name}}</view>
+        <view class="spot-info">
+          <text class="spot-name">{{item.name}}</text>
+          <text class="spot-city">{{item.city}}</text>
+          <view class="spot-foot">
+            <text class="spot-rate">★ {{item.rating}}</text>
+            <text class="spot-price">{{item.ticketPrice ? '¥'+item.ticketPrice : '免费'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="load-more" wx:if="{{loading}}"><text>加载中...</text></view>
+  <view class="load-more" wx:elif="{{!hasMore && list.length}}"><text>没有更多了</text></view>
+  <view class="empty" wx:if="{{!list.length && !loading}}"><text>暂无数据，换个意图试试</text></view>
+
+  <view class="tab-quick">
+    <view class="tq-btn" bindtap="goTab" data-url="/pages/recommend/recommend">AI 推荐</view>
+    <view class="tq-btn" bindtap="goTab" data-url="/pages/aiAssistant/aiAssistant">AI 助手</view>
+  </view>
+
+  <intent-picker visible="{{intentVisible}}" bind:confirm="onIntentConfirm" bind:cancel="onIntentCancel" />
+</view>

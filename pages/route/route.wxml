@@ -1,0 +1,54 @@
+<view class="route">
+  <view class="head">
+    <text class="title">路线规划</text>
+    <text class="sub">选好想去的地方，我按距离排时间</text>
+  </view>
+
+  <view class="panel">
+    <view class="p-row">
+      <text class="p-label">出发时间</text>
+      <picker mode="time" value="{{startTime}}" bindchange="onStartChange">
+        <view class="p-value">{{startTime}} ▾</view>
+      </picker>
+    </view>
+    <view class="p-row">
+      <text class="p-label">已选偏好</text>
+      <text class="p-value">{{intentNames.length ? intentNames.length + ' 个标签' : '未选（去推荐页选心情）'}}</text>
+    </view>
+  </view>
+
+  <view class="want">
+    <view class="want-head">
+      <text class="want-title">想去清单 ({{wantList.length}})</text>
+      <text class="want-tip">在景点详情点「加入路线」</text>
+    </view>
+    <view class="want-list" wx:if="{{wantList.length}}">
+      <view class="want-item" wx:for="{{wantList}}" wx:key="id">
+        <text class="want-name">{{item.name}}</text>
+        <text class="want-del" bindtap="onRemoveWant" data-id="{{item.id}}">移除</text>
+      </view>
+    </view>
+    <view class="want-empty" wx:else>还没选景点，先去首页逛逛</view>
+  </view>
+
+  <view class="gen-btn {{loading ? 'gen-loading' : ''}}" bindtap="onGenerate">
+    {{loading ? '正在规划…' : '生成行程'}}
+  </view>
+
+  <block wx:if="{{items.length}}">
+    <view class="result-head">
+      <view class="badge {{level === 'ai' ? 'badge-ai' : 'badge-off'}}">{{levelText}}</view>
+      <text class="sum">全程约 {{totalKm}}km · 预计 {{endAt}} 结束</text>
+      <text class="switch" bindtap="onToggleView">{{view === 'list' ? '看地图' : '看列表'}}</text>
+    </view>
+
+    <map wx:if="{{view === 'map'}}" class="plan-map" latitude="{{latitude}}" longitude="{{longitude}}"
+         markers="{{markers}}" polyline="{{polyline}}" scale="12" show-location />
+
+    <view wx:else class="plan-list">
+      <timeline items="{{items}}" />
+    </view>
+
+    <view class="detail-btn" bindtap="onOpenDetail">查看详情 / 分享</view>
+  </block>
+</view>

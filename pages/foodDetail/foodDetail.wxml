@@ -1,0 +1,31 @@
+<view class="fdetail" wx:if="{{food}}">
+  <swiper class="gal" indicator-dots indicator-active-color="#13b5a6" wx:if="{{food.images.length}}">
+    <swiper-item wx:for="{{food.images}}" wx:key="*this">
+      <image class="gal-img" src="{{item}}" mode="aspectFill" lazy-load />
+    </swiper-item>
+  </swiper>
+  <view class="d-head">
+    <text class="d-name">{{food.name}}</text>
+    <text class="d-city">{{food.shopName}}</text>
+  </view>
+  <view class="d-meta">
+    <text class="d-rate">★ {{food.rating}}</text>
+    <text class="d-price">人均 {{food.priceLevel || '—'}}</text>
+  </view>
+  <view class="block">
+    <text class="block-t">标签墙</text>
+    <view class="tag-list">
+      <text wx:for="{{tags}}" wx:key="code" class="tag {{item.taboo ? 'tag-taboo' : ''}}">{{item.name}}</text>
+      <text wx:if="{{!tags.length}}" class="tag tag-empty">暂无标签</text>
+    </view>
+  </view>
+  <view class="block">
+    <text class="block-t">介绍</text>
+    <text class="d-desc">{{food.desc || '暂无介绍'}}</text>
+  </view>
+  <view class="bottom-bar safe-bottom">
+    <view class="bb-btn {{collected ? 'bb-on' : ''}}" bindtap="onCollectTap">{{collected ? '已收藏' : '收藏'}}</view>
+    <view class="bb-btn {{liked ? 'bb-on' : ''}}" bindtap="onLikeTap">{{liked ? '已点赞' : '点赞'}}</view>
+  </view>
+</view>
+<view class="empty" wx:else><text>加载中...</text></view>

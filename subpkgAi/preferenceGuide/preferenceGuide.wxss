@@ -1,0 +1,25 @@
+/* subpkgAi/preferenceGuide/preferenceGuide.wxss */
+.guide { min-height: 100vh; background: #f5f7fa; display: flex; flex-direction: column; }
+.topbar { padding: 24rpx 40rpx 0; }
+.count { font-size: 26rpx; color: #13b5a6; font-weight: 600; }
+.progress { height: 8rpx; background: #e3e8ef; margin: 16rpx 40rpx 0; border-radius: 4rpx; overflow: hidden; }
+.bar { height: 100%; background: #13b5a6; transition: width .3s; }
+.body { flex: 1; padding: 48rpx 40rpx; }
+.title { font-size: 40rpx; font-weight: 600; color: #222; display: block; }
+.sub { font-size: 26rpx; color: #8a94a6; margin-top: 12rpx; display: block; }
+.tags { display: flex; flex-wrap: wrap; margin-top: 40rpx; }
+.tag {
+  padding: 18rpx 32rpx; margin: 0 20rpx 24rpx 0;
+  background: #fff; border-radius: 40rpx; font-size: 28rpx; color: #333; border: 2rpx solid #e3e8ef;
+}
+.tag.on { background: #13b5a6; color: #fff; border-color: #13b5a6; }
+.tag.taboo { color: #e06b5a; border-color: #f3c9c1; }
+.tag.taboo.on { background: #e06b5a; color: #fff; border-color: #e06b5a; }
+.footer {
+  display: flex; align-items: center; padding: 24rpx 40rpx calc(24rpx + env(safe-area-inset-bottom));
+  background: #fff; border-top: 2rpx solid #eef1f5;
+}
+.skip { font-size: 28rpx; color: #8a94a6; padding: 0 20rpx; }
+.next {
+  flex: 1; margin-left: 20rpx; background: #13b5a6; color: #fff; border-radius: 44rpx; font-size: 30rpx;
+}

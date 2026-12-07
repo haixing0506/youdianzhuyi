@@ -1,0 +1,30 @@
+<view class="flist">
+  <view class="filter-bar">
+    <scroll-view scroll-x class="cat-scroll">
+      <view class="cat-chip {{activeCat === '' ? 'cat-on' : ''}}" bindtap="onCatTap" data-id="">全部</view>
+      <view class="cat-chip {{activeCat === item._id ? 'cat-on' : ''}}" wx:for="{{categories}}" wx:key="_id" bindtap="onCatTap" data-id="{{item._id}}">{{item.name}}</view>
+    </scroll-view>
+    <view class="taboo-switch {{tabooOn ? 'ts-on' : ''}}" bindtap="onToggleTaboo">
+      ⚠ 忌口过滤 {{tabooOn ? '开' : '关'}}
+    </view>
+  </view>
+
+  <view class="food-card" wx:for="{{list}}" wx:key="_id" bindtap="onItemTap" data-id="{{item._id}}">
+    <image class="food-img" src="{{item.images[0]}}" mode="aspectFill" lazy-load />
+    <view class="food-info">
+      <text class="food-name">{{item.name}}</text>
+      <text class="food-shop">{{item.shopName}}</text>
+      <view class="food-tags">
+        <text wx:for="{{item.tagNames}}" wx:for-item="tg" wx:key="*this" class="ftag">{{tg}}</text>
+      </view>
+      <view class="food-foot">
+        <text class="food-rate">★ {{item.rating}}</text>
+        <text class="food-pl">人均 {{item.priceLevel || '—'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="load-more" wx:if="{{loading}}"><text>加载中...</text></view>
+  <view class="load-more" wx:elif="{{!hasMore && list.length}}"><text>没有更多了</text></view>
+  <view class="empty" wx:if="{{!list.length && !loading}}"><text>没有符合忌口的菜品</text></view>
+</view>

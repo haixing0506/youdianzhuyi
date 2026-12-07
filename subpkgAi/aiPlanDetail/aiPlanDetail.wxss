@@ -1,0 +1,10 @@
+.pd { padding-bottom: 40rpx; }
+.pd-map { width: 100%; height: 460rpx; }
+.pd-head { display: flex; align-items: center; gap: 14rpx; padding: 24rpx 24rpx 8rpx; }
+.pd-title { font-size: 34rpx; font-weight: 700; color: #1f2733; }
+.badge { font-size: 20rpx; padding: 6rpx 14rpx; border-radius: 20rpx; }
+.badge-ai { color: #7c5cff; background: rgba(124,92,255,.12); }
+.badge-off { color: #8a94a6; background: #f0f2f5; }
+.pd-sum { font-size: 24rpx; color: #8a94a6; padding: 0 24rpx 16rpx; }
+.pd-body { background: #fff; margin: 0 24rpx; border-radius: 16rpx; padding: 24rpx; box-shadow: 0 4rpx 14rpx rgba(0,0,0,.05); }
+.empty { text-align: center; color: #9aa3b2; font-size: 26rpx; padding: 120rpx 40rpx; }

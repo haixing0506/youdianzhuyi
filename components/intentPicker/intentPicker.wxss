@@ -1,0 +1,27 @@
+/* components/intentPicker/intentPicker.wxss */
+.mask {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  display: flex; align-items: flex-end; z-index: 1000;
+}
+.sheet {
+  width: 100%; background: #fff;
+  border-radius: 28rpx 28rpx 0 0;
+  padding: 32rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
+  max-height: 80vh;
+}
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 20rpx;
+}
+.sheet-title { font-size: 32rpx; font-weight: 600; color: #222; }
+.sheet-close { font-size: 36rpx; color: #8a94a6; padding: 0 10rpx; }
+.groups { max-height: 56vh; }
+.group-name { font-size: 26rpx; color: #8a94a6; margin: 20rpx 0 12rpx; display: block; }
+.tags { display: flex; flex-wrap: wrap; }
+.tag {
+  padding: 14rpx 26rpx; margin: 0 16rpx 16rpx 0;
+  background: #f2f4f7; border-radius: 32rpx; font-size: 26rpx; color: #333;
+}
+.tag.on { background: #13b5a6; color: #fff; }
+.confirm {
+  margin-top: 16rpx; background: #13b5a6; color: #fff; border-radius: 44rpx; font-size: 30rpx;
+}

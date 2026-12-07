@@ -1,0 +1,56 @@
+<view class="rec">
+  <view class="top">
+    <view class="hello">
+      <text class="hi">今天想去哪儿？</text>
+      <text class="sub">说说心情，我来挑</text>
+    </view>
+    <view class="intent-entry" bindtap="onIntentTap">
+      <text wx:if="{{!intentNames.length}}">选个心情 ▸</text>
+      <text wx:else>{{intentNames.length}} 个意图 ▸</text>
+    </view>
+  </view>
+
+  <view class="bar">
+    <view class="badge {{level === 'ai' ? 'badge-ai' : 'badge-off'}}">{{levelText}}</view>
+    <view class="refresh" bindtap="onRefreshTap">{{refreshing ? '生成中...' : '换一批'}}</view>
+  </view>
+
+  <view class="skeleton" wx:if="{{loading}}">
+    <view class="sk-card" wx:for="{{[1,2,3]}}" wx:key="*this">
+      <view class="sk-img"></view>
+      <view class="sk-line"></view>
+      <view class="sk-line short"></view>
+    </view>
+  </view>
+
+  <view class="list" wx:else>
+    <view class="card" wx:for="{{items}}" wx:key="_id" bindtap="onItemTap" data-id="{{item._id}}">
+      <view class="card-main">
+        <image wx:if="{{!imgErr[item._id] && item.images && item.images[0]}}" class="cover" src="{{item.images[0]}}" mode="aspectFill" lazy-load binderror="onImgErr" data-id="{{item._id}}" />
+        <view wx:else class="cover cover-ph">{{item.name}}</view>
+        <view class="info">
+          <view class="name-row">
+            <text class="name">{{item.name}}</text>
+            <text class="rating">★ {{item.rating}}</text>
+          </view>
+          <text class="city">{{item.city}}</text>
+          <view class="tags">
+            <text class="tag" wx:for="{{item.tagNames}}" wx:for-item="tg" wx:key="*this">{{tg}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="reason">
+        <text class="reason-t">推荐理由</text>
+        <text class="reason-c">{{item.reason}}</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{!items.length}}">
+      <text>暂无推荐</text>
+      <text class="empty-tip">可能景点数据还没导入：去云开发控制台跑一次 initDatabase（action=all）</text>
+      <text class="empty-tip">或先到「我的」完成偏好设置，再点右上「选个心情」</text>
+    </view>
+  </view>
+
+  <intent-picker visible="{{intentVisible}}" bind:confirm="onIntentConfirm" bind:cancel="onIntentCancel" />
+</view>

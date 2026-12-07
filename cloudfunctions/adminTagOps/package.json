@@ -1,0 +1,9 @@
+{
+  "name": "adminTagOps",
+  "version": "1.0.0",
+  "description": "后台标签库运维（含 seed）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

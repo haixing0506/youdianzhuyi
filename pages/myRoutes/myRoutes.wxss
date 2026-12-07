@@ -1,0 +1,9 @@
+.mr { padding:24rpx; }
+.route-card { background:#fff; border-radius:16rpx; padding:24rpx; margin-bottom:16rpx; box-shadow:0 4rpx 14rpx rgba(0,0,0,.05); }
+.rc-head { display:flex; justify-content:space-between; align-items:center; }
+.rc-title { font-size:32rpx; font-weight:600; color:#1f2733; }
+.rc-date { font-size:24rpx; color:#13b5a6; }
+.rc-items { display:flex; flex-wrap:wrap; gap:12rpx; margin-top:16rpx; }
+.rc-item { font-size:24rpx; color:#55606e; background:#f0f2f5; padding:8rpx 18rpx; border-radius:24rpx; }
+.rc-foot { font-size:22rpx; color:#9aa3b2; margin-top:14rpx; }
+.empty { text-align:center; color:#9aa3b2; font-size:26rpx; padding:80rpx 0; }

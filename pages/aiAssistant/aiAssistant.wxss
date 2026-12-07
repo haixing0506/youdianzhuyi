@@ -1,0 +1,2 @@
+/* pages/aiAssistant/aiAssistant.wxss */
+.ph{ padding: 48rpx; color:#8a94a6; text-align:center; font-size:28rpx; }

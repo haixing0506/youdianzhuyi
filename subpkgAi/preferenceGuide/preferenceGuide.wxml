@@ -1,0 +1,27 @@
+<!-- subpkgAi/preferenceGuide/preferenceGuide.wxml -->
+<view class="guide">
+  <view class="topbar">
+    <text class="count">{{stepIndex + 1}}/{{steps.length}}</text>
+  </view>
+  <view class="progress"><view class="bar" style="width:{{((stepIndex+1)/steps.length)*100}}%"></view></view>
+
+  <view class="body">
+    <view class="title">{{steps[stepIndex].title}}</view>
+    <text class="sub">{{steps[stepIndex].sub}}</text>
+
+    <view class="tags">
+      <view wx:for="{{options[steps[stepIndex].key]}}" wx:key="code"
+        class="tag {{current.indexOf(item.code) >= 0 ? 'on' : ''}} {{item.taboo ? 'taboo' : ''}}"
+        bindtap="toggleTag" data-code="{{item.code}}">
+        {{item.name}}{{item.taboo ? ' ⚠' : ''}}
+      </view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <view class="skip" bindtap="skip">以后再说</view>
+    <button class="next" bindtap="next" disabled="{{submitting}}">
+      {{stepIndex < steps.length - 1 ? '下一步' : '完成'}}
+    </button>
+  </view>
+</view>

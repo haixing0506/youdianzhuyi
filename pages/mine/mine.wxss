@@ -1,0 +1,36 @@
+/* pages/mine/mine.wxss */
+.mine { min-height: 100vh; background: #f5f7fa; padding-bottom: 40rpx; }
+.header {
+  display: flex; align-items: center;
+  padding: 60rpx 40rpx 40rpx;
+  background: linear-gradient(135deg, #13b5a6, #2bb6c9);
+}
+.avatar {
+  width: 120rpx; height: 120rpx; border-radius: 50%;
+  overflow: hidden; border: 4rpx solid rgba(255,255,255,0.6);
+}
+.avatar image { width: 100%; height: 100%; }
+.avatar.default {
+  background: rgba(255,255,255,0.25);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 48rpx; font-weight: 600;
+}
+.info { margin-left: 28rpx; color: #fff; }
+.nickname { font-size: 36rpx; font-weight: 600; display: block; }
+.sub { font-size: 24rpx; opacity: 0.85; margin-top: 8rpx; display: block; }
+
+.grid {
+  display: flex; flex-wrap: wrap;
+  margin: 24rpx 24rpx 0; background: #fff; border-radius: 20rpx; overflow: hidden;
+}
+.cell {
+  width: 25%; box-sizing: border-box;
+  padding: 36rpx 0; display: flex; flex-direction: column; align-items: center;
+}
+.cell-icon { font-size: 52rpx; }
+.cell-text { font-size: 24rpx; color: #333; margin-top: 12rpx; }
+
+.tip {
+  margin: 32rpx 40rpx 0; padding: 24rpx;
+  background: #e8f8f5; color: #0e8c80; border-radius: 16rpx; font-size: 26rpx;
+}

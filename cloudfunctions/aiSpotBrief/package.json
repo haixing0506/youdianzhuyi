@@ -1,0 +1,9 @@
+{
+  "name": "aiSpotBrief",
+  "version": "1.0.0",
+  "description": "景点 AI 一句话简介",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

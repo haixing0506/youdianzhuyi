@@ -1,0 +1,24 @@
+<view class="search-page">
+  <view class="search-row">
+    <input class="s-input" value="{{keyword}}" bindinput="onInput" placeholder="输入景点名" confirm-type="search" bindconfirm="onSearch" />
+    <view class="s-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <block wx:if="{{!searched}}">
+    <view class="hot-head">热门搜索</view>
+    <view class="hot-list">
+      <view class="hot-chip" wx:for="{{hot}}" wx:key="*this" bindtap="onHotTap" data-kw="{{item}}">{{item}}</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="res-card" wx:for="{{results}}" wx:key="_id" bindtap="onItemTap" data-id="{{item._id}}">
+      <image class="res-img" src="{{item.images[0]}}" mode="aspectFill" lazy-load />
+      <view class="res-info">
+        <text class="res-name">{{item.name}}</text>
+        <text class="res-city">{{item.city}}</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!results.length && !loading}}"><text>没有找到相关景点</text></view>
+  </block>
+</view>

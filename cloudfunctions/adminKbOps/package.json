@@ -1,0 +1,9 @@
+{
+  "name": "adminKbOps",
+  "version": "1.0.0",
+  "description": "后台知识库运维",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

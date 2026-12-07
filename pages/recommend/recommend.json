@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "intent-picker": "/components/intentPicker/intentPicker"
+  },
+  "enablePullDownRefresh": false
+}

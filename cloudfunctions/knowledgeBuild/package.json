@@ -1,0 +1,9 @@
+{
+  "name": "knowledgeBuild",
+  "version": "1.0.0",
+  "description": "知识库切片构建",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

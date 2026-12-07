@@ -1,0 +1,17 @@
+<view class="tl">
+  <view class="tl-row {{item.type === 'lunch' ? 'tl-lunch' : ''}}" wx:for="{{items}}" wx:key="order" bindtap="onTap" data-id="{{item._id}}">
+    <view class="tl-time">
+      <text class="tl-hm">{{item.arriveAt}}</text>
+      <text class="tl-stay">{{item.stayMinutes}}′</text>
+    </view>
+    <view class="tl-axis">
+      <view class="tl-dot"></view>
+      <view class="tl-line" wx:if="{{index < items.length - 1}}"></view>
+    </view>
+    <view class="tl-body">
+      <text class="tl-name">{{item.name}}</text>
+      <text class="tl-reason">{{item.reason}}</text>
+      <text class="tl-travel" wx:if="{{item.travelKm}}">距上一站 {{item.travelKm}}km</text>
+    </view>
+  </view>
+</view>

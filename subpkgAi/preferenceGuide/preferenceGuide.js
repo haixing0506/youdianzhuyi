@@ -1,0 +1,73 @@
+// subpkgAi/preferenceGuide/preferenceGuide.js
+// S3 偏好向导 4 步（≤40s，可"以后再说"），完成后写入长期画像
+const { ensureLogin } = require('../../utils/auth');
+const { callFunction } = require('../../utils/request');
+const { ACT, THM, MOOD, TASTE } = require('../../utils/tagOptions');
+
+const STEPS = [
+  { key: 'ACT', title: '你喜欢什么活动？', sub: '可多选，挑你心动的' },
+  { key: 'THM', title: '偏好哪种主题？', sub: '可多选' },
+  { key: 'MOOD', title: '今天是什么心情？', sub: '可多选' },
+  { key: 'TASTE', title: '口味与忌口', sub: '选口味，忌口务必勾选' }
+];
+
+Page({
+  data: {
+    steps: STEPS,
+    options: { ACT, THM, MOOD, TASTE },
+    stepIndex: 0,
+    selected: { ACT: [], THM: [], MOOD: [], TASTE: [] },
+    current: [],
+    submitting: false
+  },
+
+  onLoad() {
+    this.initStep(0);
+  },
+
+  initStep(i) {
+    const key = STEPS[i].key;
+    this.setData({ stepIndex: i, current: this.data.selected[key] || [] });
+  },
+
+  toggleTag(e) {
+    const code = e.currentTarget.dataset.code;
+    const cur = this.data.current.slice();
+    const idx = cur.indexOf(code);
+    if (idx >= 0) cur.splice(idx, 1);
+    else cur.push(code);
+    this.setData({ current: cur });
+  },
+
+  next() {
+    const key = STEPS[this.data.stepIndex].key;
+    const selected = Object.assign({}, this.data.selected);
+    selected[key] = this.data.current;
+    if (this.data.stepIndex < STEPS.length - 1) {
+      this.setData({ selected });
+      this.initStep(this.data.stepIndex + 1);
+    } else {
+      this.setData({ selected });
+      this.submit(selected);
+    }
+  },
+
+  skip() {
+    wx.switchTab({ url: '/pages/home/home' });
+  },
+
+  async submit(selected) {
+    this.setData({ submitting: true });
+    await ensureLogin();
+    const tags = Object.keys(selected).reduce((acc, k) => acc.concat(selected[k]), []);
+    try {
+      await callFunction('savePreferences', { tags });
+      const app = getApp();
+      if (app) app.globalData.hasProfile = true;
+      wx.showToast({ title: '已保存', icon: 'success' });
+      setTimeout(() => wx.switchTab({ url: '/pages/home/home' }), 700);
+    } catch (e) {
+      this.setData({ submitting: false });
+    }
+  }
+});

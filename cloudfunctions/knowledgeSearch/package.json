@@ -1,0 +1,9 @@
+{
+  "name": "knowledgeSearch",
+  "version": "1.0.0",
+  "description": "知识库混合召回 RAG",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

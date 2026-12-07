@@ -1,0 +1,2 @@
+<!-- components/tag-wall/tag-wall.wxml -->
+<view class="tag-wall">标签墙（彩色胶囊，点击筛选同类）（骨架）</view>

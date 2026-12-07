@@ -1,0 +1,9 @@
+{
+  "name": "pingModel",
+  "version": "1.0.0",
+  "description": "S0 出网验证（成败开关）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}
