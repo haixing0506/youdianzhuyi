@@ -1,0 +1,23 @@
+<view class="fb">
+  <view class="fb-head">
+    <text class="fb-title">意见反馈</text>
+    <text class="fb-sub">发现 bug、想要的功能，都可以告诉我们</text>
+  </view>
+
+  <view class="fb-card">
+    <textarea class="fb-input" value="{{content}}" bindinput="onInput"
+      placeholder="说说遇到的问题或建议（最多 300 字）" maxlength="300" />
+    <view class="fb-count">{{count}}/300</view>
+  </view>
+
+  <view class="fb-card">
+    <input class="fb-contact" value="{{contact}}" bindinput="onContactInput"
+      placeholder="联系方式（选填，微信/QQ/邮箱）" maxlength="60" />
+  </view>
+
+  <view class="fb-btn {{submitting ? 'fb-loading' : ''}}" bindtap="onSubmit">
+    {{submitting ? '提交中…' : '提交反馈'}}
+  </view>
+
+  <view class="fb-tip">提交内容会经过内容安全检测；我们会尽快处理。</view>
+</view>

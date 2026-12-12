@@ -10,7 +10,8 @@
     "pages/foodDetail/foodDetail",
     "pages/search/search",
     "pages/myRoutes/myRoutes",
-    "pages/favorites/favorites"
+    "pages/favorites/favorites",
+    "pages/feedback/feedback"
   ],
   "subpackages": [
     {

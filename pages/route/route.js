@@ -71,18 +71,22 @@ Page({
       startTime: this.data.startTime, maxStops: 8 * this.data.days, city: '广州'
     };
 
+    let finalData = null;
     try {
       // 第一段：几何排程（快，1s 内）
       const fast = await callFunction('planRouteFallback', payload, { showError: false, timeout: 4000 }).catch(() => null);
       if (fast && fast.data && fast.data.items && fast.data.items.length) {
         this.renderPlan(fast.data, 'offline', '离线行程');
+        finalData = fast.data;
       }
       // 第二段：AI 选点（有 Key 走 AI，无 Key 自动回落）
       const ai = await callFunction('planRouteAI', payload, { showError: false, timeout: 10000 }).catch(() => null);
       if (ai && ai.data && ai.data.items && ai.data.items.length) {
         const lv = (ai.meta && ai.meta.level) || 'offline';
         this.renderPlan(ai.data, lv, lv === 'ai' ? 'AI 行程' : '离线行程');
+        finalData = ai.data;
       }
+      if (finalData) await this.savePlan(finalData);
     } catch (e) {
       wx.showToast({ title: '生成失败，请重试', icon: 'none' });
     } finally {
@@ -101,6 +105,24 @@ Page({
       items: data.items, totalKm: data.totalKm, endAt: data.endAt || '',
       level, levelText
     }, map));
+  },
+
+  // 写入 routes 集合（「我的路线」可见）；同一份行程不重复写
+  async savePlan(data) {
+    try {
+      const spots = (data.items || []).filter((i) => i.type === 'spot');
+      if (!spots.length) return;
+      const sig = spots.map((s) => s._id).join(',') + '@' + this.data.startTime;
+      if (this._savedSig === sig) return;
+      const items = spots.map((i) => ({
+        type: 'spot', name: i.name, location: i.location,
+        arriveAt: i.arriveAt, stayMinutes: i.stayMinutes,
+        order: i.order, reason: i.reason, refId: i._id
+      }));
+      const title = '广州一日游 ' + (this.data.startTime || '09:00') + ' 起';
+      await callFunction('saveRoute', { title, date: '', items }, { showError: false });
+      this._savedSig = sig;
+    } catch (e) { /* 保存失败不影响展示 */ }
   },
 
   onOpenDetail() {

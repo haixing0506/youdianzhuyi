@@ -32,7 +32,7 @@ Page({
   onMenuTap(e) {
     const { url, feedback, needProfile } = e.currentTarget.dataset;
     if (feedback) {
-      wx.showModal({ title: '意见反馈', content: '反馈能力在后台管理阶段接入，敬请期待～', showCancel: false });
+      wx.navigateTo({ url: '/pages/feedback/feedback' });
       return;
     }
     if (needProfile) {

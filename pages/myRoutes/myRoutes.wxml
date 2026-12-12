@@ -1,5 +1,5 @@
 <view class="mr">
-  <view class="route-card" wx:for="{{list}}" wx:key="_id">
+  <view class="route-card" wx:for="{{list}}" wx:key="_id" bindtap="onRouteTap" data-idx="{{index}}">
     <view class="rc-head">
       <text class="rc-title">{{item.title}}</text>
       <text class="rc-date">{{item.date || '未定日期'}}</text>
