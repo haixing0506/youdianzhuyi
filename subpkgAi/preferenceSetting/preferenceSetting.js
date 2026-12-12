@@ -29,10 +29,13 @@ Page({
   },
 
   async onLoad() {
-    const g = await ensureLogin();
+    // 强制回源，避免用缓存里的旧画像（例如刚在向导里保存过）
+    const g = await ensureLogin(true);
     // 用已有画像标签预选（按维度归类）
-    const preset = (g.profileTags || []).reduce((acc, code) => {
-      const dim = code.split('.')[0];
+    const preset = (g.profileTags || []).reduce((acc, raw) => {
+      const code = (raw && raw.code) ? raw.code : raw; // 兼容对象/字符串两种形态
+      if (!code) return acc;
+      const dim = String(code).split('.')[0];
       if (acc[dim]) acc[dim].push(code);
       return acc;
     }, { ACT: [], THM: [], MOOD: [], TASTE: [] });

@@ -71,7 +71,10 @@ Page({
     try {
       await callFunction('savePreferences', { tags });
       const app = getApp();
-      if (app) app.globalData.hasProfile = true;
+      if (app) {
+        app.globalData.hasProfile = true;
+        app.globalData.profileTags = tags.slice();
+      }
       wx.showToast({ title: '已保存', icon: 'success' });
       setTimeout(() => wx.switchTab({ url: '/pages/home/home' }), 700);
     } catch (e) {

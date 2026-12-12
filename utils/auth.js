@@ -2,11 +2,11 @@
 // 静默登录：拿到 openid / userId / hasProfile / 已有标签，写入 globalData
 const { callFunction } = require('./request');
 
-async function ensureLogin() {
+async function ensureLogin(force) {
   const app = getApp();
   if (!app) return { openid: null, hasProfile: false };
-  // 已有缓存，直接返回（避免每次 onShow 都打云函数）
-  if (app.globalData.openid) return app.globalData;
+  // 已有缓存直接返回（避免每次 onShow 都打云函数）；force=true 时强制回源
+  if (!force && app.globalData.openid) return app.globalData;
   try {
     const res = await callFunction('login', {});
     const d = res.data || {};
