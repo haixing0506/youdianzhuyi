@@ -16,7 +16,7 @@
       bindtap="onMenuTap"
       data-url="{{item.url}}"
       data-feedback="{{item.feedback}}"
-      data-needprofile="{{item.needProfile}}">
+      data-need-profile="{{item.needProfile}}">
       <text class="cell-icon">{{item.icon}}</text>
       <text class="cell-text">{{item.text}}</text>
     </view>

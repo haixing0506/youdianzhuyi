@@ -11,7 +11,7 @@
     <text class="sub">{{steps[stepIndex].sub}}</text>
     <view class="tags">
       <view wx:for="{{options[steps[stepIndex].key]}}" wx:key="code"
-        class="tag {{current.indexOf(item.code) >= 0 ? 'on' : ''}} {{item.taboo ? 'taboo' : ''}}"
+        class="tag {{currentMap[item.code] ? 'on' : ''}} {{item.taboo ? 'taboo' : ''}}"
         bindtap="toggleTag" data-code="{{item.code}}">
         {{item.name}}{{item.taboo ? ' ⚠' : ''}}
       </view>

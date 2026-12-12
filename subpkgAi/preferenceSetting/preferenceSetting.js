@@ -11,6 +11,12 @@ const STEPS = [
   { key: 'TASTE', title: '口味与忌口', sub: '忌口务必勾选' }
 ];
 
+function toMap(arr) {
+  const m = {};
+  (arr || []).forEach((c) => { m[c] = true; });
+  return m;
+}
+
 Page({
   data: {
     steps: STEPS,
@@ -18,6 +24,7 @@ Page({
     stepIndex: 0,
     selected: { ACT: [], THM: [], MOOD: [], TASTE: [] },
     current: [],
+    currentMap: {},
     submitting: false
   },
 
@@ -35,7 +42,8 @@ Page({
 
   initStep(i) {
     const key = STEPS[i].key;
-    this.setData({ stepIndex: i, current: this.data.selected[key] || [] });
+    const cur = this.data.selected[key] || [];
+    this.setData({ stepIndex: i, current: cur, currentMap: toMap(cur) });
   },
 
   toggleTag(e) {
@@ -44,7 +52,7 @@ Page({
     const idx = cur.indexOf(code);
     if (idx >= 0) cur.splice(idx, 1);
     else cur.push(code);
-    this.setData({ current: cur });
+    this.setData({ current: cur, currentMap: toMap(cur) });
   },
 
   next() {
@@ -69,6 +77,12 @@ Page({
     const tags = Object.keys(selected).reduce((acc, k) => acc.concat(selected[k]), []);
     try {
       await callFunction('savePreferences', { tags });
+      // 同步内存态：画像标签 / hasProfile，避免推荐页与下次预选用旧值
+      const app = getApp();
+      if (app) {
+        app.globalData.profileTags = tags.slice();
+        app.globalData.hasProfile = true;
+      }
       wx.showToast({ title: '已保存', icon: 'success' });
       setTimeout(() => wx.navigateBack(), 700);
     } catch (e) {

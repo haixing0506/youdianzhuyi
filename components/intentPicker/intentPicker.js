@@ -1,11 +1,16 @@
 // components/intentPicker/intentPicker.js
 // 短期意图弹层（推荐页/路线页复用，3 秒可选完）
+function toMap(arr) {
+  const m = {};
+  (arr || []).forEach((c) => { m[c] = true; });
+  return m;
+}
+
 // 用法：<intent-picker visible="{{showIntent}}" scene="recommend" bind:confirm="onIntentConfirm" bind:close="onIntentClose" />
 Component({
   options: { multipleSlots: true },
   properties: {
     visible: { type: Boolean, value: false },
-    scene: { type: String, value: 'home' },
     scene: { type: String, value: 'home' },
     title: { type: String, value: '今天想去哪类？' }
   },
@@ -16,7 +21,8 @@ Component({
       { key: 'MOOD', name: '心情', options: [] },
       { key: 'TIME', name: '时间', options: [] }
     ],
-    selected: []
+    selected: [],
+    selMap: {}
   },
 
   lifetimes: {
@@ -41,7 +47,7 @@ Component({
       const i = sel.indexOf(code);
       if (i >= 0) sel.splice(i, 1);
       else sel.push(code);
-      this.setData({ selected: sel });
+      this.setData({ selected: sel, selMap: toMap(sel) });
     },
     async confirm() {
       const { ensureLogin } = require('../../utils/auth');

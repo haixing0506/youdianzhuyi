@@ -10,7 +10,7 @@
         <text class="group-name">{{item.name}}</text>
         <view class="tags">
           <view wx:for="{{item.options}}" wx:for-item="opt" wx:key="code"
-            class="tag {{selected.indexOf(opt.code) >= 0 ? 'on' : ''}}"
+            class="tag {{selMap[opt.code] ? 'on' : ''}}"
             bindtap="toggle" data-code="{{opt.code}}">{{opt.name}}</view>
         </view>
       </block>

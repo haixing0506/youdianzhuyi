@@ -11,6 +11,12 @@ const STEPS = [
   { key: 'TASTE', title: '口味与忌口', sub: '选口味，忌口务必勾选' }
 ];
 
+function toMap(arr) {
+  const m = {};
+  (arr || []).forEach((c) => { m[c] = true; });
+  return m;
+}
+
 Page({
   data: {
     steps: STEPS,
@@ -18,6 +24,7 @@ Page({
     stepIndex: 0,
     selected: { ACT: [], THM: [], MOOD: [], TASTE: [] },
     current: [],
+    currentMap: {},
     submitting: false
   },
 
@@ -27,7 +34,8 @@ Page({
 
   initStep(i) {
     const key = STEPS[i].key;
-    this.setData({ stepIndex: i, current: this.data.selected[key] || [] });
+    const cur = this.data.selected[key] || [];
+    this.setData({ stepIndex: i, current: cur, currentMap: toMap(cur) });
   },
 
   toggleTag(e) {
@@ -36,7 +44,7 @@ Page({
     const idx = cur.indexOf(code);
     if (idx >= 0) cur.splice(idx, 1);
     else cur.push(code);
-    this.setData({ current: cur });
+    this.setData({ current: cur, currentMap: toMap(cur) });
   },
 
   next() {
