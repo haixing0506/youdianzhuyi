@@ -17,6 +17,7 @@
 
   <view class="map-wrap">
     <map class="d-map" latitude="{{latitude}}" longitude="{{longitude}}" markers="{{markers}}" scale="15" />
+    <view class="nav-btn" bindtap="onNavigate">导航到这里 ▸</view>
   </view>
 
   <view class="block">

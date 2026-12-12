@@ -37,6 +37,20 @@ Page({
 
   onImgErr() { this.setData({ imgErr: true }); },
 
+  // 打开内置地图导航（openLocation 不需要位置授权）
+  onNavigate() {
+    const a = this.data.attraction || {};
+    const loc = a.location;
+    if (!loc) { wx.showToast({ title: '暂无坐标', icon: 'none' }); return; }
+    wx.openLocation({
+      latitude: loc.latitude,
+      longitude: loc.longitude,
+      name: a.name || '',
+      address: a.address || '',
+      scale: 16
+    });
+  },
+
   onCommentInput(e) { this.setData({ commentDraft: e.detail.value }); },
 
   async onCommentSubmit() {

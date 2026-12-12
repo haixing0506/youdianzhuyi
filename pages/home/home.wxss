@@ -12,6 +12,9 @@
 .cat-on .cat-ico { transform:scale(1.12); }
 .sec-head { display:flex; justify-content:space-between; align-items:center; margin:28rpx 0 16rpx; }
 .sec-title { font-size:34rpx; font-weight:600; color:#1f2733; }
+.head-ops { display:flex; align-items:center; gap:14rpx; }
+.near-btn { font-size:24rpx; color:#8a94a6; background:#f0f2f5; padding:8rpx 20rpx; border-radius:30rpx; }
+.near-on { color:#fff; background:#13b5a6; }
 .intent-btn { font-size:26rpx; color:#13b5a6; background:rgba(19,181,166,.1); padding:8rpx 20rpx; border-radius:30rpx; }
 .waterfall { display:flex; gap:16rpx; }
 .wf-col { flex:1; }

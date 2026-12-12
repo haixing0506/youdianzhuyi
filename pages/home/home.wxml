@@ -19,7 +19,10 @@
 
   <view class="sec-head">
     <text class="sec-title">精选目的地</text>
-    <view class="intent-btn" bindtap="onIntentTap">今天想去 ▸</view>
+    <view class="head-ops">
+      <view class="near-btn {{nearOn ? 'near-on' : ''}}" bindtap="onNearTap">{{nearOn ? '附近 ✓' : '附近'}}</view>
+      <view class="intent-btn" bindtap="onIntentTap">今天想去 ▸</view>
+    </view>
   </view>
 
   <view class="waterfall">
@@ -29,7 +32,7 @@
         <view wx:else class="spot-img spot-ph">{{item.name}}</view>
         <view class="spot-info">
           <text class="spot-name">{{item.name}}</text>
-          <text class="spot-city">{{item.city}}</text>
+          <text class="spot-city">{{item.city}}{{nearOn && item.distKm ? " · " + item.distKm + "km" : ""}}</text>
           <view class="spot-foot">
             <text class="spot-rate">★ {{item.rating}}</text>
             <text class="spot-price">{{item.ticketPrice ? '¥'+item.ticketPrice : '免费'}}</text>
