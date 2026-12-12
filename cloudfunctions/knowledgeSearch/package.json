@@ -1,9 +1,9 @@
 {
-  "name": "knowledgeSearch",
+  "name": "fn",
   "version": "1.0.0",
-  "description": "知识库混合召回 RAG",
+  "description": "游点主意云函数",
   "main": "index.js",
   "dependencies": {
-    "wx-server-sdk": "latest"
+    "wx-server-sdk": "~2.6.3"
   }
 }

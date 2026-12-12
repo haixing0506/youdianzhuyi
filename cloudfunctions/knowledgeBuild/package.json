@@ -1,9 +1,9 @@
 {
-  "name": "knowledgeBuild",
+  "name": "fn",
   "version": "1.0.0",
-  "description": "知识库切片构建",
+  "description": "游点主意云函数",
   "main": "index.js",
   "dependencies": {
-    "wx-server-sdk": "latest"
+    "wx-server-sdk": "~2.6.3"
   }
 }

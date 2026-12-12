@@ -1,4 +1,34 @@
-<!-- pages/aiAssistant/aiAssistant.wxml -->
-<view class="page aiAssistant">
-  <view class="ph">S6 AI 助手：本站知识 RAG 对话（骨架 · 待实现）</view>
+<view class="ai">
+  <scroll-view class="chat" scroll-y scroll-into-view="{{toView}}" scroll-with-animation>
+    <view class="tips">
+      <text class="tips-t">AI 助手</text>
+      <text class="tips-s">只基于站内资料回答，不编造；没配 AI Key 时会用资料直接答</text>
+    </view>
+
+    <view wx:for="{{messages}}" wx:key="index" id="m{{index}}" class="msg {{item.role === 'user' ? 'msg-user' : 'msg-ai'}}">
+      <view class="bubble">
+        <text class="bubble-text">{{item.text}}</text>
+        <view class="msg-foot" wx:if="{{item.role === 'ai'}}">
+          <text class="badge {{item.level === 'ai' ? 'badge-ai' : 'badge-off'}}">{{item.levelText || '站内资料'}}</text>
+          <text class="link" wx:if="{{item.link}}" bindtap="onOpenLink" data-id="{{item.link.id}}" data-type="{{item.link.type}}">查看{{item.link.name}} ▸</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{sending}}" class="msg msg-ai" id="typing">
+      <view class="bubble typing"><text>正在查资料…</text></view>
+    </view>
+
+    <view class="sugs" wx:if="{{!messages.length}}">
+      <view class="sug" wx:for="{{suggestions}}" wx:key="*this" bindtap="onSuggestion" data-q="{{item}}">{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="bar safe-bottom">
+    <input class="bar-input" value="{{input}}" bindinput="onInput" placeholder="问问广州怎么玩…"
+      confirm-type="send" bindconfirm="onSend" maxlength="200" />
+    <view class="bar-send {{sending ? 'sending' : ''}}" bindtap="onSend">{{sending ? '···' : '发送'}}</view>
+  </view>
+
+  <view class="clear" bindtap="onClear" wx:if="{{messages.length}}">清空</view>
 </view>
