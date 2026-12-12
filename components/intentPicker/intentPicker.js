@@ -6,6 +6,7 @@ Component({
   properties: {
     visible: { type: Boolean, value: false },
     scene: { type: String, value: 'home' },
+    scene: { type: String, value: 'home' },
     title: { type: String, value: '今天想去哪类？' }
   },
   data: {

@@ -1,11 +1,12 @@
 const { callFunction } = require('../../utils/request');
 const { ensureLogin } = require('../../utils/auth');
+const { tabooOf } = require('../../utils/tagOptions');
 
 Page({
   data: {
     banners: [], categories: [], list: [],
     page: 1, hasMore: true, loading: false,
-    intentVisible: false, tabooActive: [], imgErr: {}
+    intentVisible: false, tabooActive: [], imgErr: {}, activeCat: ''
   },
 
   onLoad() {
@@ -23,8 +24,7 @@ Page({
   },
 
   refreshTaboo() {
-    const tags = getApp().globalData.profileTags || [];
-    const taboo = tags.filter(t => t.taboo);
+    const taboo = tabooOf(getApp().globalData.profileTags || []);
     if (taboo.length !== this.data.tabooActive.length) {
       this.setData({ tabooActive: taboo });
     }
@@ -44,7 +44,8 @@ Page({
     this.setData({ loading: true });
     try {
       const r = await callFunction('getAttractions', {
-        page, size: 10, tabooTags: this.data.tabooActive.map(t => t.code)
+        page, size: 10, tabooTags: this.data.tabooActive,
+        categoryId: this.data.activeCat || undefined
       });
       const d = r.data || { list: [], hasMore: false };
       const list = reset ? d.list : this.data.list.concat(d.list);
@@ -65,9 +66,12 @@ Page({
     const link = e.currentTarget.dataset.link;
     if (link) wx.navigateTo({ url: link });
   },
+  // 分类改为「就地筛选景点」，再点一次取消筛选
   onCatTap(e) {
-    const id = e.currentTarget.dataset.id;
-    wx.navigateTo({ url: '/pages/foodList/foodList?categoryId=' + id });
+    const id = e.currentTarget.dataset.id || '';
+    const next = this.data.activeCat === id ? '' : id;
+    this.setData({ activeCat: next, list: [], page: 1, hasMore: true });
+    this.loadAttractions(true);
   },
   onItemTap(e) {
     const id = e.currentTarget.dataset.id;

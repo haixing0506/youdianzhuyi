@@ -1,6 +1,6 @@
 const { callFunction } = require('../../utils/request');
 const { ensureLogin } = require('../../utils/auth');
-const { namesOf } = require('../../utils/tagOptions');
+const { namesOf, tabooOf } = require('../../utils/tagOptions');
 
 Page({
   data: {
@@ -16,8 +16,7 @@ Page({
 
   async refreshTabooThenLoad(reset) {
     await ensureLogin().catch(() => {});
-    const tags = getApp().globalData.profileTags || [];
-    const taboo = tags.filter(t => t.taboo).map(t => t.code);
+    const taboo = tabooOf(getApp().globalData.profileTags || []);
     this.setData({ tabooActive: taboo });
     this.loadFoods(reset);
   },

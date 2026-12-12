@@ -18,6 +18,19 @@ exports.main = async (event) => {
       const lib = await db.collection('tag_library').where({ code: _.in(codes) }).get();
       tags = lib.data;
     }
+    // 当前用户的收藏 / 点赞状态
+    const openid = cloud.getWXContext().OPENID;
+    let isCollected = false;
+    let isLiked = false;
+    if (openid) {
+      const col = await db.collection('collections')
+        .where({ openid, targetType: 'attraction', targetId: id }).count();
+      const lik = await db.collection('likes')
+        .where({ openid, targetType: 'attraction', targetId: id }).count();
+      isCollected = col.total > 0;
+      isLiked = lik.total > 0;
+    }
+
     const cRes = await db.collection('comments')
       .where({ attractionId: id, status: 'normal' })
       .count();
@@ -27,7 +40,7 @@ exports.main = async (event) => {
       .orderBy('createTime', 'desc').limit(10).get();
     return {
       code: 0,
-      data: { attraction, tags, commentCount: cRes.total, comments: comRes.data },
+      data: { attraction, tags, commentCount: cRes.total, comments: comRes.data, isCollected, isLiked },
       message: 'ok', meta: {}
     };
   } catch (e) {

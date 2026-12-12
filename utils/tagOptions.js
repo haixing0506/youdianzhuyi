@@ -65,4 +65,12 @@ function namesOf(codes) {
   return arr.map((c) => CODE_NAME[c] || c);
 }
 
-module.exports = { ACT, THM, MOOD, TASTE, TIME, ALL, CODE_NAME, namesOf };
+const TABOO_CODES = TASTE.filter((t) => t.taboo).map((t) => t.code);
+
+// 从画像标签（可能是编码字符串或对象）里筛出忌口编码
+function tabooOf(list) {
+  const codes = (list || []).map((t) => ((t && t.code) ? t.code : t));
+  return TABOO_CODES.filter((c) => codes.indexOf(c) > -1);
+}
+
+module.exports = { ACT, THM, MOOD, TASTE, TIME, ALL, CODE_NAME, namesOf, TABOO_CODES, tabooOf };

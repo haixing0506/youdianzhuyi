@@ -11,7 +11,7 @@
   </swiper>
 
   <view class="cat-grid" wx:if="{{categories.length}}">
-    <view class="cat-item" wx:for="{{categories}}" wx:key="_id" bindtap="onCatTap" data-id="{{item._id}}">
+    <view class="cat-item {{activeCat === item._id ? 'cat-on' : ''}}" wx:for="{{categories}}" wx:key="_id" bindtap="onCatTap" data-id="{{item._id}}">
       <view class="cat-ico">{{item.icon || '📍'}}</view>
       <text class="cat-name">{{item.name}}</text>
     </view>
@@ -62,5 +62,5 @@
     <view class="tq-btn" bindtap="goTab" data-url="/pages/aiAssistant/aiAssistant">AI 助手</view>
   </view>
 
-  <intent-picker visible="{{intentVisible}}" bind:confirm="onIntentConfirm" bind:cancel="onIntentCancel" />
+  <intent-picker visible="{{intentVisible}}" bind:confirm="onIntentConfirm" bind:close="onIntentCancel" />
 </view>

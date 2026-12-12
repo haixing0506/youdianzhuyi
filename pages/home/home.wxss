@@ -8,6 +8,8 @@
 .cat-item { width:20%; display:flex; flex-direction:column; align-items:center; margin:12rpx 0; }
 .cat-ico { font-size:44rpx; }
 .cat-name { font-size:24rpx; color:#55606e; margin-top:8rpx; }
+.cat-on .cat-name { color:#13b5a6; font-weight:600; }
+.cat-on .cat-ico { transform:scale(1.12); }
 .sec-head { display:flex; justify-content:space-between; align-items:center; margin:28rpx 0 16rpx; }
 .sec-title { font-size:34rpx; font-weight:600; color:#1f2733; }
 .intent-btn { font-size:26rpx; color:#13b5a6; background:rgba(19,181,166,.1); padding:8rpx 20rpx; border-radius:30rpx; }

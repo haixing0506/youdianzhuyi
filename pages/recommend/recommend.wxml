@@ -52,5 +52,5 @@
     </view>
   </view>
 
-  <intent-picker visible="{{intentVisible}}" bind:confirm="onIntentConfirm" bind:cancel="onIntentCancel" />
+  <intent-picker visible="{{intentVisible}}" bind:confirm="onIntentConfirm" bind:close="onIntentCancel" />
 </view>

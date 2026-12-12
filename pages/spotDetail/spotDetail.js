@@ -28,6 +28,7 @@ Page({
       this.setData({
         attraction: a, tags: d.tags || [], commentCount: d.commentCount || 0,
         comments: d.comments || [], loading: false,
+        collected: !!d.isCollected, liked: !!d.isLiked,
         latitude: loc.latitude, longitude: loc.longitude, markers
       });
       callFunction('recordBrowse', { targetType: 'attraction', targetId: id }, { showError: false }).catch(() => {});

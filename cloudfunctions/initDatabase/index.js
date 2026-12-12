@@ -32,7 +32,7 @@ const IMG = '/assets/spots/';
 
 const SPOTS = [
   {
-    name: '广州塔', city: '广州', address: '海珠区阅江西路222号',
+    name: '广州塔', cat: '夜景地标', city: '广州', address: '海珠区阅江西路222号',
     location: { latitude: 23.1066, longitude: 113.3245 },
     image: IMG + 'guangzhou-tower.jpg',
     credit: 'Wikimedia Commons · Canton Tower 20241027.jpg',
@@ -41,7 +41,7 @@ const SPOTS = [
     desc: '广州地标「小蛮腰」，登塔可俯瞰珠江两岸，夜景尤佳。'
   },
   {
-    name: '沙面岛', city: '广州', address: '荔湾区沙面南街',
+    name: '沙面岛', cat: '历史人文', city: '广州', address: '荔湾区沙面南街',
     location: { latitude: 23.1080, longitude: 113.2410 },
     image: IMG + 'shamian.jpg',
     credit: 'Wikimedia Commons · Shamian 001.jpg',
@@ -50,7 +50,7 @@ const SPOTS = [
     desc: '欧陆风情建筑群，梧桐夹道，适合散步与拍照。'
   },
   {
-    name: '陈家祠', city: '广州', address: '荔湾区中山七路恩龙里34号',
+    name: '陈家祠', cat: '历史人文', city: '广州', address: '荔湾区中山七路恩龙里34号',
     location: { latitude: 23.1290, longitude: 113.2460 },
     image: IMG + 'chen-clan.jpg',
     credit: 'Wikimedia Commons · Chen Clan Ancestral Hall 2025.06 04.jpg',
@@ -59,7 +59,7 @@ const SPOTS = [
     desc: '岭南建筑艺术代表，木雕、砖雕、灰塑工艺精湛。'
   },
   {
-    name: '越秀公园', city: '广州', address: '越秀区解放北路988号',
+    name: '越秀公园', cat: '自然风光', city: '广州', address: '越秀区解放北路988号',
     location: { latitude: 23.1400, longitude: 113.2640 },
     image: IMG + 'yuexiu-park.jpg',
     credit: 'Wikimedia Commons · 20260120 Five-ram statue.jpg',
@@ -68,7 +68,7 @@ const SPOTS = [
     desc: '羊城起源地，五羊石像所在，园内绿荫步道适合亲子。'
   },
   {
-    name: '白云山', city: '广州', address: '白云区广园中路801号',
+    name: '白云山', cat: '自然风光', city: '广州', address: '白云区广园中路801号',
     location: { latitude: 23.1830, longitude: 113.2960 },
     image: IMG + 'baiyun-mountain.jpg',
     credit: 'Wikimedia Commons · Guangzhou Baiyun Mountain 20230515.150422.jpg',
@@ -77,7 +77,7 @@ const SPOTS = [
     desc: '城中山林，登摩星岭可俯瞰全城，徒步与观景皆宜。'
   },
   {
-    name: '北京路步行街', city: '广州', address: '越秀区北京路',
+    name: '北京路步行街', cat: '美食街区', city: '广州', address: '越秀区北京路',
     location: { latitude: 23.1250, longitude: 113.2700 },
     image: IMG + 'beijing-road.jpg',
     credit: 'Wikimedia Commons · 20250222 Street scene of Beijing Road 03.jpg',
@@ -86,7 +86,7 @@ const SPOTS = [
     desc: '千年古道叠加现代商圈，购物与小吃密集。'
   },
   {
-    name: '上下九步行街', city: '广州', address: '荔湾区上下九路',
+    name: '上下九步行街', cat: '美食街区', city: '广州', address: '荔湾区上下九路',
     location: { latitude: 23.1180, longitude: 113.2450 },
     image: IMG + 'shangxiajiu.jpg',
     credit: 'Wikimedia Commons · Shangxiajiu Pedestrian Street Guangzhou 2026 dllu.jpg',
@@ -95,7 +95,7 @@ const SPOTS = [
     desc: '西关骑楼老街，老字号小吃与市井烟火气。'
   },
   {
-    name: '珠江夜游', city: '广州', address: '越秀区沿江码头（天字码头等）',
+    name: '珠江夜游', cat: '夜景地标', city: '广州', address: '越秀区沿江码头（天字码头等）',
     location: { latitude: 23.1100, longitude: 113.3100 },
     image: IMG + 'pearl-river.jpg',
     credit: 'Wikimedia Commons · The beautiful night scene near the Pearl River in Guangzhou, China.jpg',
@@ -104,7 +104,7 @@ const SPOTS = [
     desc: '乘船夜游珠江，两岸灯光与广州塔同框。'
   },
   {
-    name: '广东省博物馆', city: '广州', address: '天河区珠江东路2号',
+    name: '广东省博物馆', cat: '历史人文', city: '广州', address: '天河区珠江东路2号',
     location: { latitude: 23.1180, longitude: 113.3210 },
     image: IMG + 'guangdong-museum.jpg',
     credit: 'Wikimedia Commons · New Guangdong Provincial Museum overview.JPG',
@@ -113,7 +113,7 @@ const SPOTS = [
     desc: '免费预约入馆，岭南文化与自然标本馆藏丰富。'
   },
   {
-    name: '石室圣心大教堂', city: '广州', address: '越秀区一德路56号',
+    name: '石室圣心大教堂', cat: '历史人文', city: '广州', address: '越秀区一德路56号',
     location: { latitude: 23.1170, longitude: 113.2560 },
     image: IMG + 'sacred-heart.jpg',
     credit: 'Wikimedia Commons · Sacred Heart Cathedral Guangzhou front facade 2026 dllu.jpg',
@@ -122,7 +122,7 @@ const SPOTS = [
     desc: '全花岗岩哥特式教堂，双尖塔与彩色玻璃窗是出片点。'
   },
   {
-    name: '中山纪念堂', city: '广州', address: '越秀区东风中路259号',
+    name: '中山纪念堂', cat: '历史人文', city: '广州', address: '越秀区东风中路259号',
     location: { latitude: 23.1350, longitude: 113.2650 },
     image: IMG + 'sun-yat-sen-hall.jpg',
     credit: 'Wikimedia Commons · Guangzhou Yuexiu Zhongshan Jinian Tang 2024-09-19 14.55.41.jpg',
@@ -131,7 +131,7 @@ const SPOTS = [
     desc: '八角形宫殿式建筑，蓝琉璃瓦与木棉古树相映。'
   },
   {
-    name: '岭南印象园', city: '广州', address: '番禺区大学城外环西路',
+    name: '岭南印象园', cat: '历史人文', city: '广州', address: '番禺区大学城外环西路',
     location: { latitude: 23.0530, longitude: 113.4210 },
     image: IMG + 'lingnan-impression.jpg',
     credit: 'Wikimedia Commons · LingNaamJanZoengJyun.jpg',
@@ -183,7 +183,7 @@ async function seedIfEmpty(name, rows) {
 }
 
 // 景点按 name 幂等 upsert：已存在则更新图片/标签/描述/坐标
-async function upsertSpots() {
+async function upsertSpots(catMap) {
   let inserted = 0;
   let updated = 0;
   const idByName = {};
@@ -193,7 +193,7 @@ async function upsertSpots() {
 
   for (const s of SPOTS) {
     const data = {
-      name: s.name, categoryId: '', city: s.city, address: s.address,
+      name: s.name, categoryId: (catMap && catMap[s.cat]) || '', city: s.city, address: s.address,
       location: s.location, images: [s.image], imageCredit: s.credit,
       ticketPrice: s.ticketPrice, openHours: s.openHours, rating: s.rating,
       status: 'online', tags: s.tags, desc: s.desc
@@ -254,16 +254,23 @@ exports.main = async (event) => {
         { name: '美食街区', icon: '🍜', sort: 4, status: 'online' },
         { name: '夜景地标', icon: '🌃', sort: 5, status: 'online' }
       ]));
+      // 构建 分类名 → _id 映射（供景点/美食写 categoryId）
+      const catMap = {};
+      try {
+        const catRes = await db.collection('categories').limit(20).get();
+        catRes.data.forEach((c) => { catMap[c.name] = c._id; });
+      } catch (e) { /* ignore */ }
+
       content.push(await seedIfEmpty('banners', [
         { image: SPOTS[0].image, link: '/pages/foodList/foodList', sort: 1, status: 'online' },
         { image: SPOTS[7].image, link: '/pages/search/search', sort: 2, status: 'online' }
       ]));
 
-      const spots = await upsertSpots();
+      const spots = await upsertSpots(catMap);
       content.push({ collection: 'attractions', inserted: spots.inserted, updated: spots.updated, total: SPOTS.length });
 
       content.push(await seedIfEmpty('foods', FOODS.map((f) => ({
-        name: f.name, shopName: f.shopName, categoryId: '', city: f.city,
+        name: f.name, shopName: f.shopName, categoryId: (catMap && catMap['美食街区']) || '', city: f.city,
         location: f.location, images: [f.image], priceLevel: f.priceLevel,
         rating: f.rating, status: 'online', tags: f.tags, desc: f.desc
       }))));

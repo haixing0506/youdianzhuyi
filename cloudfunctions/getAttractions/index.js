@@ -3,8 +3,23 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
 const _ = db.command;
 
+// 服务端兜底：客户端没传忌口时，自己从画像+标签库推导
+async function deriveTaboo(openid) {
+  try {
+    const pr = await db.collection('user_profiles').where({ openid }).limit(1).get();
+    if (!pr.data.length) return [];
+    const picked = Object.keys(pr.data[0].tagWeights || {});
+    if (!picked.length) return [];
+    const tr = await db.collection('tag_library').where({ taboo: true }).limit(100).get();
+    return tr.data.map((t) => t.code).filter((c) => picked.indexOf(c) > -1);
+  } catch (e) { return []; }
+}
+
 exports.main = async (event) => {
   const { categoryId, city, page = 1, size = 10, tabooTags = [] } = event;
+  const openid = cloud.getWXContext().OPENID;
+  let tb = Array.isArray(tabooTags) ? tabooTags.slice() : [];
+  if (!tb.length && openid) tb = await deriveTaboo(openid);
   const where = { status: 'online' };
   if (categoryId) where.categoryId = categoryId;
   if (city) where.city = city;
@@ -18,8 +33,8 @@ exports.main = async (event) => {
     const total = await db.collection('attractions').where(where).count();
     // 忌口过滤（美食/景点通用兜底）
     let list = res.data;
-    if (Array.isArray(tabooTags) && tabooTags.length) {
-      list = list.filter(a => !a.tags || !a.tags.some(t => tabooTags.includes(t)));
+    if (tb.length) {
+      list = list.filter(a => !a.tags || !a.tags.some(t => tb.includes(t)));
     }
     return {
       code: 0,
